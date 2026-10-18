@@ -14,6 +14,7 @@ A Claude Code plugin that routes every subagent to the cheapest model that gets 
 [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-D97757.svg)](https://docs.claude.com/en/docs/claude-code/plugins)
 [![tests](https://github.com/guilhermevargas51/swarmtier/actions/workflows/ci.yml/badge.svg)](https://github.com/guilhermevargas51/swarmtier/actions/workflows/ci.yml)
 [![GitHub stars](https://img.shields.io/github/stars/guilhermevargas51/swarmtier?style=flat)](https://github.com/guilhermevargas51/swarmtier/stargazers)
+[![HOL Guard](https://img.shields.io/endpoint?url=https%3A%2F%2Fhol.org%2Fapi%2Fregistry%2Fbadges%2Fplugin%3Fslug%3Dguilhermevargas51%252Fswarmtier%26metric%3Dtrust)](https://hol.org/registry/plugins/guilhermevargas51%2Fswarmtier)
 
 ![demo](assets/demo.gif)
 
@@ -135,6 +136,8 @@ Public benchmark data (Artificial Analysis, read 2026-10-07), summarized in six 
 - Opus medium gives about 96% of Opus high for about 74% of the cost.
 - Haiku at xhigh or max is verbose and slow: run it in the background.
 - Lower hallucination is not more knowledge. Facts that must be exact stay with the orchestrator, checking the source.
+
+![cost per task by model and effort](assets/cost-per-effort.png)
 
 Full table with index, cost per task, hallucination and tokens: [docs/cost-map.md](docs/cost-map.md).
 

@@ -14,6 +14,7 @@ Um plugin do Claude Code que manda cada subagente para o modelo mais barato que 
 [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-D97757.svg)](https://docs.claude.com/en/docs/claude-code/plugins)
 [![tests](https://github.com/guilhermevargas51/swarmtier/actions/workflows/ci.yml/badge.svg)](https://github.com/guilhermevargas51/swarmtier/actions/workflows/ci.yml)
 [![GitHub stars](https://img.shields.io/github/stars/guilhermevargas51/swarmtier?style=flat)](https://github.com/guilhermevargas51/swarmtier/stargazers)
+[![HOL Guard](https://img.shields.io/endpoint?url=https%3A%2F%2Fhol.org%2Fapi%2Fregistry%2Fbadges%2Fplugin%3Fslug%3Dguilhermevargas51%252Fswarmtier%26metric%3Dtrust)](https://hol.org/registry/plugins/guilhermevargas51%2Fswarmtier)
 
 ![demo](assets/demo.gif)
 
@@ -137,6 +138,8 @@ Dados públicos de benchmark (Artificial Analysis, lidos em 2026-10-07), em seis
 - Opus medium entrega cerca de 96% do Opus high por cerca de 74% do custo.
 - Haiku em xhigh ou max é prolixo e lento: rode em segundo plano.
 - Menos alucinação não é saber mais. Fato que precisa estar exato fica com o orquestrador, conferindo a fonte.
+
+![custo por tarefa por modelo e effort](assets/cost-per-effort.pt-BR.png)
 
 Tabela completa com índice, custo por tarefa, alucinação e tokens: [docs/cost-map.md](docs/cost-map.md).
 

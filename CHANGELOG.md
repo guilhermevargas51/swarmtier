@@ -2,6 +2,11 @@
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [SemVer](https://semver.org/).
 
+## [0.2.1] - 2026-10-29
+
+### Added
+- README (en and pt-BR): HOL Guard trust badge and a cost-per-task table by model and effort (`assets/cost-per-effort*.png`).
+
 ## [0.2.0] - 2026-10-16
 
 ### Added

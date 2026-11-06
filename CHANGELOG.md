@@ -2,6 +2,13 @@
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [SemVer](https://semver.org/).
 
+## [0.3.0] - 2026-11-06
+
+### Added
+- `core.ledger.scoreboard()` and `python -m core.ledger --scoreboard [--days N]`: weekly dispatch outcomes (ok, failed, open) per `model/effort`, read-only, to see which tier actually delivers.
+- `templates/CLAUDE.md`: when saying "done", show the proof (command and short output) and the decisions taken for the user.
+- Tests for the scoreboard in `tests/test_core_ledger.py`.
+
 ## [0.2.1] - 2026-10-29
 
 ### Added

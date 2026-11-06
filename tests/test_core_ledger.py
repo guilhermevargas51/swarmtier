@@ -43,3 +43,38 @@ def test_stuck_and_unrecorded_and_extras():
     assert ledger.unrecorded_work(["T2"])
     with pytest.raises(ValueError):
         ledger.record("T3", "exploded")
+
+
+def _task(tid, events, model="haiku", effort="low", ts=None):
+    ts = ts or datetime.now().isoformat(timespec="seconds")
+    for e in events:
+        line = {"ts": ts, "task_id": tid, "event": e, "model": model}
+        if effort:
+            line["effort"] = effort
+        ledger.jsonl_append(ledger.ledger_path(), line)
+
+
+def test_scoreboard_counts_ok_failed_open_per_model_effort():
+    _task("A", ["created", "assigned", "started", "completed"])
+    _task("B", ["created", "assigned", "started", "failed"])
+    _task("C", ["created", "assigned", "started"])
+    _task("D", ["created", "assigned", "started", "completed"], model="sonnet", effort=None)
+    rows = {r["key"]: r for r in ledger.scoreboard()}
+    assert rows["haiku/low"]["n"] == 3
+    assert (rows["haiku/low"]["ok"], rows["haiku/low"]["failed"], rows["haiku/low"]["open"]) == (1, 1, 1)
+    assert rows["sonnet/?"]["ok"] == 1
+
+
+def test_scoreboard_skips_old_and_modelless_tasks():
+    old = (datetime.now() - timedelta(days=30)).isoformat(timespec="seconds")
+    _task("OLD", ["created", "completed"], ts=old)
+    ledger.record("NOMODEL", "created")
+    assert ledger.scoreboard(days=7) == []
+    assert len(ledger.scoreboard(days=60)) == 1
+
+
+def test_scoreboard_cli_prints_rows(capsys):
+    _task("A", ["created", "completed"])
+    assert ledger._cli(["--scoreboard", "--days", "7"]) == 0
+    out = capsys.readouterr().out
+    assert "haiku/low" in out and "ok=1" in out

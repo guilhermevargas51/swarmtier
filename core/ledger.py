@@ -20,6 +20,7 @@ Public API:
 CLI:
     python -m core.ledger             summary + audit
     python -m core.ledger --task ID   history of one task
+    python -m core.ledger --scoreboard [--days N]   weekly outcome per model/effort
 """
 from __future__ import annotations
 
@@ -141,8 +142,55 @@ def unrecorded_work(known_ids, path=None) -> bool:
     return True
 
 
+def scoreboard(days=7, path=None, now=None) -> list:
+    """Dispatch outcomes per ISO week and ``model/effort`` over the last ``days`` days.
+
+    Returns rows ``{week, key, n, ok, failed, open}`` sorted by week then key. Model and
+    effort are the first values seen for the task; the outcome is the last terminal event
+    (completed = ok, failed = failed); a task with no terminal event is ``open``
+    (still running, or interrupted). Tasks with no model (not an agent dispatch) are skipped.
+    Read-only.
+    """
+    now = now or datetime.now()
+    cutoff = (now - timedelta(days=days)).isoformat(timespec="seconds")
+    tasks: dict = {}
+    for tid, events in by_task(path).items():
+        first = events[0]
+        if first.get("ts", "") < cutoff:
+            continue
+        model = next((e["model"] for e in events if e.get("model")), None)
+        if not model:
+            continue
+        effort = next((e["effort"] for e in events if e.get("effort")), None)
+        end = None
+        for e in events:
+            if e["event"] in ("completed", "failed"):
+                end = e["event"]
+        year, week, _ = datetime.fromisoformat(first["ts"]).isocalendar()
+        tasks[tid] = ("%d-W%02d" % (year, week), "%s/%s" % (model, effort or "?"), end)
+    rows: dict = {}
+    for week, key, end in tasks.values():
+        r = rows.setdefault((week, key), {"week": week, "key": key, "n": 0,
+                                          "ok": 0, "failed": 0, "open": 0})
+        r["n"] += 1
+        r[{"completed": "ok", "failed": "failed"}.get(end, "open")] += 1
+    return [rows[k] for k in sorted(rows)]
+
+
 def _cli(argv=None) -> int:
     argv = list(sys.argv[1:] if argv is None else argv)
+    if "--scoreboard" in argv:
+        days = 7
+        if "--days" in argv:
+            days = int(argv[argv.index("--days") + 1])
+        rows = scoreboard(days)
+        print("scoreboard: last %d days (open = no end recorded, running or interrupted)" % days)
+        if not rows:
+            print("  no dispatches with a model in this period.")
+        for r in rows:
+            print("  %s  %-18s n=%-3d ok=%-3d failed=%-2d open=%d"
+                  % (r["week"], r["key"], r["n"], r["ok"], r["failed"], r["open"]))
+        return 0
     if "--task" in argv:
         tid = argv[argv.index("--task") + 1]
         for e in by_task().get(tid, []):

@@ -105,6 +105,12 @@ Measured on one heavy-usage account over 30 days (method in `docs/cost-map.md`; 
 3. **Before saying "done" to the user:** check against an APPROVED reference, not against the
    worker's own test. A passing test only proves the test.
 
+**When you say "done", show two things in the message:**
+- **The proof:** what you ran or looked at and what it returned (command plus short output),
+  BEFORE the summary. "Checks OK" is not proof. With no visible proof, the word is "done, not checked".
+- **The decisions you took for the user:** one line each (a default you picked, what you left out,
+  what you changed from the request). No decision hidden inside the delivered work.
+
 ## 9. Effort per dispatch
 
 - `Agent` accepts `effort` per dispatch, on any model. You choose it for each subagent.

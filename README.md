@@ -89,6 +89,7 @@ python -m dashboard --ledger path/to/ledger.jsonl
 | `agents/triage` (Haiku) | Classify, extract, count against a criterion you provide | Using Sonnet or Opus for volume |
 | `agents/executor` (Sonnet) | Scripts and edits with a check; stops and escalates when the same check fails twice | Expensive retries on hard tasks |
 | `agents/vision-reader` (Sonnet) | Transcribes images literally, marks what it cannot read | Interpretation mixed into transcription |
+| `agents/reviewer` (Haiku) | Checks work it did not write against the open source, with `file:line` | Authors approving their own output |
 | `skills/dispatch-by-cost` | The dispatch line, the cost map, control points | Choosing a model by habit |
 | `skills/swarm-split` | When and how to fan out to parallel Haiku | Swarms that do not divide or cannot be verified |
 | `skills/improve-skills` | Folds lessons back into the skill step that caused them | Lessons parked in a footer |

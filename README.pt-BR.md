@@ -91,6 +91,7 @@ python -m dashboard --ledger caminho/para/ledger.jsonl
 | `agents/triage` (Haiku) | Classifica, extrai e conta contra um critério que você entrega pronto | Usar Sonnet ou Opus para volume |
 | `agents/executor` (Sonnet) | Scripts e edições com checagem; para e escala quando a mesma checagem falha duas vezes | Retentativa cara em tarefa difícil |
 | `agents/vision-reader` (Sonnet) | Transcreve imagem literalmente e marca o que não conseguiu ler | Interpretação misturada com transcrição |
+| `agents/reviewer` (Haiku) | Confere contra a fonte aberta o trabalho que não escreveu, com `arquivo:linha` | Autor aprovando a própria entrega |
 | `skills/dispatch-by-cost` | A linha de despacho, o mapa de custo, os pontos de controle | Escolher modelo por hábito |
 | `skills/swarm-split` | Quando e como abrir um enxame de Haiku em paralelo | Enxame que não se divide ou não se confere |
 | `skills/improve-skills` | Devolve a lição ao passo da skill que a causou | Lição esquecida no rodapé |

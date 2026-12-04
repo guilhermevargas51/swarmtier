@@ -54,6 +54,10 @@ UNCERTAINTIES:
 
 The `UNCERTAINTIES` section is **mandatory**, even when empty. Without it nobody knows whether you found no uncertainty or did not look.
 
+## Video frames
+
+Answer each closed question with yes or no per frame. Always look at the **last frame**, cropped text, deformed hands or faces, and dark screens. Compare with the approved frame when one is provided.
+
 ## Stop and hand back when
 
 - The image is so illegible that transcribing would become guessing

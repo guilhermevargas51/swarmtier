@@ -2,6 +2,16 @@
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [SemVer](https://semver.org/).
 
+## [0.4.0] - 2026-12-04
+
+### Added
+- `agents/reviewer`: Haiku agent that checks work it did not write against the open source, or solves questions blind.
+
+### Changed
+- `agents/executor`: contract first, save in batches with a `STATUS.md`, never edit the test that judges it, and three traps learned in real use.
+- `agents/triage`: closes every answer with the count (received = sum of the piles).
+- `agents/vision-reader`: checklist for video frames.
+
 ## [0.3.0] - 2026-11-06
 
 ### Added

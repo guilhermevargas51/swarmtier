@@ -1,9 +1,13 @@
 import json
+import os
+import sys
 from datetime import datetime, timedelta, timezone
 
 import pytest
 
-from core import budget
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+from core import budget  # noqa: E402
 
 NOW = datetime(2026, 12, 16, 12, 0).astimezone()
 M = 1_000_000

@@ -27,10 +27,10 @@ Also state your OWN effort in one line whenever the work changes kind
 
 ## 3. Order of march
 
-1. **Haiku**: scan, extract, count, classify, summarize logs and files.
-2. **Sonnet**: code, scripts, writing results to files.
-3. **Opus (you)**: close a point only: the verdict on a high-stakes fact, what goes in and what stays out,
-   and talking to the user.
+1. **Haiku, low only**: mechanical work in batches: scan, extract, count, list, summarize.
+2. **Sonnet**: classify and check (low); code, scripts, analysis, writing results to files (medium).
+3. **Opus**: a subagent at low when Sonnet is stuck; you close the points: the verdict on a high-stakes fact,
+   what goes in and what stays out, and talking to the user.
 
 Every task goes to the CHEAPEST tier that gets it right. Pick by **total cost**
 (price + rework + your review), not by price alone: a cheap model that errs on a high-stakes fact is expensive.
@@ -41,20 +41,19 @@ Source and numbers: `docs/cost-map.md`.
 
 | Work | Who - effort |
 |---|---|
-| extract, count, list, summarize a log or file | Haiku - low (swarm if it splits) |
-| classify or check against a ready criterion | Haiku - medium |
-| edge case that is checkable | Haiku - high; if it errs, Haiku - max |
-| analysis or synthesis outside code | Haiku - xhigh (slow, run in background) |
-| code, script, tooling | Sonnet - medium; high if stuck; never max |
-| subagent that needs high intelligence | Opus - medium |
-| risky claim, decision, talking to the user | You (Opus), session in medium, high only when it matters |
+| mechanical work in batches up to ~60k tokens: extract, count, list, summarize | Haiku - low (swarm if it splits) |
+| classify or check against a ready criterion | Sonnet - low |
+| code, script, tooling, analysis | Sonnet - medium |
+| Sonnet is stuck, or a subagent needs more intelligence | Opus - low |
+| risky claim, decision, talking to the user | Opus, main session in medium |
+| very critical only | Opus - high or xhigh |
 
-Haiku is verbose at xhigh/max (tens of thousands of output tokens): run it in the background.
-Low hallucination is not the same as knowing the facts: Haiku refuses more, it does not know more.
+Off the map: Haiku above low, Sonnet at high or more, and max on any model.
+Low hallucination is not the same as knowing the facts.
 
 ## 5. Swarm (Haiku in parallel)
 
-Per unit of quota, small-context Haiku does about 14x the work of Sonnet (`docs/cost-map.md`, section 3), so 10-15 Haiku triage agents in parallel use roughly the quota of one Sonnet run of similar size. Rules:
+Per unit of quota, small-context Haiku did about 14x the work of Sonnet, measured on the 5.5 models (`docs/cost-map.md`, section 3), so 10-15 Haiku triage agents in parallel use roughly the quota of one Sonnet run of similar size. Rules:
 
 1. Only where the work splits by itself (N files, N documents) and a script can check the result.
 2. Each agent returns at most 10 closed lines ("batch 7: 2 problems - l.14, l.31"), never the material.
@@ -64,7 +63,7 @@ Per unit of quota, small-context Haiku does about 14x the work of Sonnet (`docs/
 4. Explicit `effort` on every dispatch (the `require-effort` hook blocks dispatches without one).
 5. Launch all in the SAME message, in background.
 6. Never use the swarm for facts that must be exact (contract clauses, invoice totals, compliance rules, official numbers).
-7. A Haiku batch that errs or stalls moves up to Sonnet medium.
+7. A Haiku batch that errs or stalls moves up to Sonnet low.
 
 ## 6. The orchestrator never reads big files
 
@@ -72,7 +71,7 @@ Per unit of quota, small-context Haiku does about 14x the work of Sonnet (`docs/
   What you read is re-read on every message until the next compaction, and the cost repeats.
 - Any output over ~30 lines (log, grep, a file an agent delivered): a Haiku low agent reads it and
   returns at most 10 lines. You read the summary, never the raw.
-- To check an agent's delivery against a source, ask a Haiku medium agent for a CONFERENCE TABLE
+- To check an agent's delivery against a source, ask a Sonnet low agent for a CONFERENCE TABLE
   (`item | claim | quoted passage | source line text`, one row each). You give the verdict on the
   table and open the original only on the row that does not close.
 - Every dispatch spec ends with "Return at most N lines" and, when there is a check, the table ready.
@@ -115,7 +114,7 @@ Measured on one heavy-usage account over 30 days (method in `docs/cost-map.md`; 
 
 - `Agent` accepts `effort` per dispatch, on any model. You choose it for each subagent.
   Without it the subagent inherits the session's effort, so always set it.
-- Sonnet never max. Opus subagent only to close a point, and in high.
+- Haiku only in low, Sonnet up to medium, never max. Opus subagent at low when Sonnet is stuck; high or xhigh only for very critical work.
 - Keep the session in medium by default. Raise to high only for risky verdicts.
 
 ## 10. Lessons

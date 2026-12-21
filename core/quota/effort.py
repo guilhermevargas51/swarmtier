@@ -22,7 +22,7 @@ SUPPORTED = {
     "sonnet": LEVELS,
     "opus": LEVELS,
 }
-CEILING = {"haiku": "max", "sonnet": "high", "opus": "high"}  # Sonnet at max costs far more than it adds
+CEILING = {"haiku": "low", "sonnet": "medium", "opus": "xhigh"}  # see docs/cost-map.md, section 2
 
 
 def tier_of(model: str) -> str:

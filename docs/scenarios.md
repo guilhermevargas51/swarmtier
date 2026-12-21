@@ -11,7 +11,7 @@ may not exist today. State it in one line in the first reply of each day, and re
 ## Scenario A: with quota
 
 - The orchestrator plans, decides, and closes points. It does not read big files.
-- Volume goes down the tiers in order of march: Haiku (scan, extract, classify) -> Sonnet (code, scripts, writes) -> Opus only to close a point.
+- Volume goes down the tiers in order of march: Haiku at low (scan, extract, count) -> Sonnet (classify and check at low; code, scripts, writes at medium) -> Opus at low when Sonnet is stuck, and to close a point.
 - Parallel scans use the swarm ([cost-map.md](cost-map.md), section 3, explains the 60k-token cap).
 - Every dispatch carries the dispatch line and an explicit `effort` ([dispatch-line.md](dispatch-line.md)).
 - Pace matters: if one window runs above its safe pace, the other carries the work.

@@ -52,4 +52,4 @@ Scenario B · 5h 96% / week 63% (1.1x pace) · -> orchestrator only, effort high
 
 The line itself is a habit written into the template ([CLAUDE.md](../templates/CLAUDE.md), section 2). The one part the
 tooling enforces is **effort**: `hooks/require-effort.py` blocks an `Agent` call with no `effort`, and blocks
-`max` on Sonnet. Agents you list in `exempt_agents` ([config.example.toml](../templates/config.example.toml)) are skipped.
+`max` on Sonnet by default. Agents you list in `exempt_agents` ([config.example.toml](../templates/config.example.toml)) are skipped.

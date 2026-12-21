@@ -5,7 +5,7 @@ description: Use when a job splits on its own into many independent pieces (clas
 
 # Swarm split
 
-Per unit of quota, small-context Haiku does about 14x the work of Sonnet (`docs/cost-map.md`, section 3), so a swarm of 10-15 `triage` agents in parallel uses roughly the quota of ONE Sonnet run of similar size. It works only when the job divides by itself and something cheap can check the answer.
+Per unit of quota, small-context Haiku did about 14x the work of Sonnet, measured on the 5.5 models (`docs/cost-map.md`, section 3), so a swarm of 10-15 `triage` agents in parallel uses roughly the quota of ONE Sonnet run of similar size. It works only when the job divides by itself and something cheap can check the answer.
 
 ## When to use it
 
@@ -24,9 +24,9 @@ If any fails, use a single `executor` or keep the work.
    ```
    It prints one line per batch (`batch 3 - ~41k - file.md (l.1-900), other.md`) and the total number of agents. A file that alone exceeds the ceiling is cut by line range.
 2. One batch = one agent. **More than 15 batches means waves** (15 per wave); beyond that the returns flowing back into the orchestrator eat the savings.
-3. Dispatch **all agents of a wave in the SAME message, in the background**, each with an explicit `effort` (Haiku low = extract/count/list; medium = classify against a criterion, the default; high = edge cases).
+3. Dispatch **all agents of a wave in the SAME message, in the background**, each with an explicit `effort` (Haiku low = extract/count/list; to classify against a criterion, pass model sonnet with effort low).
 4. Each agent returns at most 10 closed lines (`batch 7: 2 problems - line 14, line 31`), never the material.
-5. Run the verification script over the merged results. A batch that came back wrong or stalled is re-run by an `executor` (Sonnet, medium).
+5. Run the verification script over the merged results. A batch that came back wrong or stalled is re-run on Sonnet at low effort.
 
 Do not wait for the swarm in a foreground loop: dispatch in the background, end the turn, and process results as they arrive.
 

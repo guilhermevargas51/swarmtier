@@ -14,7 +14,7 @@ swarm_max_tokens = 60000
 # Maximum number of past lessons the lesson-inject hook adds to one prompt.
 lessons_per_prompt = 3
 
-# require-effort refuses effort=max for these models (cost explodes for a modest index gain; compare the Sonnet rows in docs/cost-map.md, section 1)
+# require-effort refuses effort=max for these models (cost explodes for a modest index gain; see docs/cost-map.md, section 1). max is off the map on every model: add "haiku" and "opus" to enforce it
 forbid_max_for = ["sonnet"]
 
 # At the end of a turn, remind to /compact before leaving only when context is above this size

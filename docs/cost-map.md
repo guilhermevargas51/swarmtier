@@ -5,61 +5,65 @@ Used by [templates/CLAUDE.md](../templates/CLAUDE.md) and the dispatch line ([di
 
 ## 1. Public benchmark: model x effort
 
-Source: Artificial Analysis, Intelligence Index v4.3.2 ("Default Fallback"), pages
-`artificialanalysis.ai/models/releases/claude-{opus,sonnet,haiku}-5-5`, read on 2026-10-07; re-read the pages yourself.
+Source: Artificial Analysis, Intelligence Index v5.1, pages
+`artificialanalysis.ai/models/claude-{opus-5-6,sonnet-5-6,haiku-5-5}`, read on 2026-12-21.
+**The index scale changed**: these numbers do not compare with the earlier table (v4.3.2, read 2026-10-07).
 Cost per task is Artificial Analysis's benchmark cost, not a measurement of any user's spend.
 Hallucination is AA-Omniscience: of the questions the model did not know, how many it answered anyway (lower is better).
 Re-check the pages before relying on these numbers; they change with each release.
 
 | Model - effort | Index | $ per task | Hallucination | Output tokens per task |
 |---|---:|---:|---:|---:|
-| Haiku low | 29.4 | 0.02 | 45% | 9k |
-| Haiku medium | 34.5 | 0.05 | 45% | 20k |
-| Haiku high | 37.8 | 0.08 | 45% | 37k |
-| Haiku xhigh | 41.2 | 0.12 | 44% | 66k |
-| Haiku max | 43.4 | 0.21 | 40% | 129k |
-| Sonnet low | 35.9 | 0.42 | 50% | 5k |
-| Sonnet medium | 40.8 | 0.59 | 51% | 8k |
-| Sonnet high | 46.8 | 1.12 | 65% | 19k |
-| Sonnet xhigh | 51.9 | 2.75 | 63% | 48k |
-| Sonnet max | 56.0 | 7.67 | 47% | 147k |
-| Opus low | 42.3 | 0.55 | 68% | 3k |
-| Opus medium | 51.2 | 1.34 | 68% | 12k |
-| Opus high | 53.6 | 1.82 | 68% | 18k |
-| Opus xhigh | 56.0 | 3.46 | 66% | 40k |
-| Opus max | 57.6 | 5.98 | 59% | 84k |
+| Haiku 5.5 low | 17.2 | $0.18 | 40% | 40k |
+| Haiku 5.5 medium | 22.1 | $0.46 | 40% | 70k |
+| Haiku 5.5 high | 26.3 | $0.84 | 39% | 109k |
+| Haiku 5.5 xhigh | 31.2 | $1.33 | 39% | 164k |
+| Haiku 5.5 max | 34.1 | $2.28 | 34% | 281k |
+| Sonnet 5.6 low | 45.9 | $0.55 | 42% | 25k |
+| Sonnet 5.6 medium | 49.1 | $0.73 | 43% | 32k |
+| Sonnet 5.6 high | 54.2 | $1.40 | 39% | 57k |
+| Sonnet 5.6 xhigh | 57.4 | $2.80 | 39% | 100k |
+| Sonnet 5.6 max | 59.1 | $7.82 | 35% | 221k |
+| Opus 5.6 low | 58.7 | $1.42 | 36% | 31k |
+| Opus 5.6 medium | 58.9 | $1.58 | 35% | 34k |
+| Opus 5.6 high | 61.2 | $2.12 | 35% | 45k |
+| Opus 5.6 xhigh | 62.0 | $3.35 | 36% | 68k |
+| Opus 5.6 max | 64.8 | $11.37 | 31% | 199k |
 
 ## 2. What the numbers decide
 
-1. **Haiku xhigh (41.2, $0.12) matches Sonnet medium (40.8, $0.59) at one fifth of the price**, with lower
-   hallucination (44% vs 51%). Outside code, Sonnet low/medium loses its reason to exist.
-2. **Haiku max (43.4, $0.21) is about Opus low (42.3, $0.55)**, with the lowest hallucination of the family.
-3. **Sonnet high and xhigh lose to Opus medium** (51.2 at $1.34). A subagent that needs high
-   intelligence goes to Opus medium, not Sonnet high/xhigh.
-4. **Opus medium gives about 96% of Opus high (51.2 vs 53.6) for about 74% of the cost.** Keep the
-   session in medium and raise to high only when it matters.
-5. **Sonnet is for code**, in medium; high if stuck; max never (the most expensive point on the table).
-6. **Haiku is verbose** at xhigh/max (66k-129k output tokens per task): slow, so use it in the background.
-7. **Low hallucination is not knowing the facts.** Haiku refuses more; it does not know more. Facts that must
-   be exact stay with the orchestrator checking the source.
+1. **Sonnet 5.6 low (45.9, $0.55) scores above Haiku high (26.3, $0.84) and xhigh (31.2, $1.33) and costs less.**
+   Haiku stays in low, for mechanical work.
+2. **Sonnet 5.6 medium (49.1, $0.73) is the default for code and analysis.**
+3. **Opus 5.6 low (58.7, $1.42) scores above Sonnet high (54.2, $1.40) for about the same cost.** Sonnet at
+   high or more is off the map.
+4. **Opus 5.6 low and medium are almost tied** (58.7 vs 58.9, low is about 10% cheaper). High adds 2.3 points
+   for 34% more cost, so keep it and xhigh for very critical work.
+5. **max is off the map** on every model.
+6. **Lower hallucination is not knowing the facts.** Facts that must be exact stay with the orchestrator
+   checking the source.
+
+Haiku's benchmark cost includes long tasks, and above 100k tokens of context it is priced 5x higher, so batches
+of up to about 60k tokens come out cheaper than the table.
 
 The resulting map (also in the template):
 
 | Work | Model - effort |
 |---|---|
-| extract, count, list, summarize | Haiku - low |
-| classify or check against a ready criterion | Haiku - medium |
-| checkable edge case | Haiku - high, then max if it errs |
-| analysis/synthesis outside code | Haiku - xhigh |
-| code, script | Sonnet - medium (high if stuck, never max) |
-| subagent needing high intelligence | Opus - medium |
-| risky claim, decision, talking to the user | Opus, session in medium |
+| mechanical work in batches up to ~60k tokens: extract, count, list, summarize | Haiku - low (swarm if it splits) |
+| classify or check against a ready criterion | Sonnet - low |
+| code, script, tooling, analysis | Sonnet - medium |
+| Sonnet is stuck, or a subagent needs more intelligence | Opus - low |
+| risky claim, decision, talking to the user | Opus, main session in medium |
+| very critical only | Opus - high or xhigh |
+
+Off the map: Haiku above low, Sonnet at high or more, and max on any model.
 
 ## 3. Quota is a separate currency from price
 
 Quota (the 5-hour and weekly windows of a subscription) is not priced like the API. Method: measured on one
 heavy-usage Claude Code account over 30 days from the usage dashboard; your numbers will differ (see
-"How to measure your own"). The same quota pool yielded very different amounts of work per model:
+"How to measure your own"). Measured with the 5.5 models. The same quota pool yielded very different amounts of work per model:
 
 | Pool | Relative work per unit of quota |
 |---|---|
@@ -94,6 +98,8 @@ What each one drives in swarmtier:
 - Model switches -> "never switch model mid-session; test a new model in a new session".
 
 ## 5. How to measure your own
+
+`python -m core.budget` reads your local transcripts and does steps 2 and 3 for you, at API list prices.
 
 1. Take your usage export or panel for a fixed window (30 days is enough).
 2. Split cost by **component**: cache reads, cache writes, tool results, assistant text, reasoning.

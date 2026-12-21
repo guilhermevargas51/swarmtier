@@ -71,7 +71,7 @@ On a larger input the same command prints one line per batch. A file that alone 
 Add `--json out.json` to keep the plan for a verification script.
 
 **Step 2.** One batch is one `triage` agent. If it printed 10 batches, dispatch 10 agents in the same message, in the background,
-each with `effort` set (low to extract, count or list; medium to classify). More than 15 batches means waves.
+each with `effort` set (low: extract, count or list; to classify, use Sonnet low). More than 15 batches means waves.
 
 **Step 3.** Each spec ends with `Return <= 10 lines` in a fixed format, for example `batch 7: 2 problems - line 14, line 31`.
 Merge the replies and run a script over them. A batch that comes back wrong is re-run by `executor` at medium.

@@ -22,13 +22,11 @@ VALID_EFFORTS = ("low", "medium", "high", "xhigh", "max")
 DISPATCH_LINE = (
     "DISPATCH WITHOUT EFFORT. Choose model + effort for THIS task and repeat the call:\n"
     "  extract / count / list / summarize        -> model haiku,  effort low\n"
-    "  classify against a ready criterion        -> haiku,        effort medium\n"
-    "  check an edge case                        -> haiku,        effort high\n"
-    "  analysis / synthesis outside of code      -> haiku,        effort xhigh (or max if slow is fine)\n"
-    "  script / engine / edit with validation    -> sonnet,       effort medium\n"
-    "  hard code bug                             -> sonnet,       effort high (never max)\n"
-    "  high intelligence outside of code         -> opus,         effort medium\n"
-    "  final verdict / what ships / user-facing  -> opus,         effort high\n"
+    "  classify / check against a ready criterion -> sonnet,      effort low\n"
+    "  code / script / edit / analysis           -> sonnet,       effort medium\n"
+    "  sonnet is stuck                           -> opus,         effort low\n"
+    "  very critical only                        -> opus,         effort high or xhigh\n"
+    "Off the map: haiku above low, sonnet at high or more, max on any model.\n"
     "Write the dispatch line first: scenario - quota - agent/model + effort - why - who reviews."
 )
 
@@ -50,7 +48,7 @@ def main():
         model = str(tool_input.get("model") or "sonnet").lower()
         if effort == "max" and model in [str(m).lower() for m in forbid]:
             print("effort=max is refused for model '%s' (cost explodes, quality gain is marginal). "
-                  "Use high, or switch to a model where max is allowed." % model, file=sys.stderr)
+                  "Pick a lower effort: max is off the cost map." % model, file=sys.stderr)
             return 2
         return 0
 

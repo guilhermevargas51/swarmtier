@@ -2,6 +2,19 @@
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [SemVer](https://semver.org/).
 
+## [0.5.0] - 2026-12-21
+
+### Added
+- `core.budget` (`python -m core.budget [--since] [--top N]`): spend from the local Claude Code transcripts at API list prices, by model, conversation versus subagents, context re-read, context written and answer, and the most expensive dispatches. With `--reset-weekday`, `--reset-hour` and `--weekly-percent`, estimates what 1% of the week is worth. Read-only.
+- README (en and pt-BR): budget meter section.
+
+### Changed
+- Cost map updated to Opus 5.6, Sonnet 5.6 and Haiku 5.5 (Artificial Analysis, Intelligence Index v5.1, read 2026-12-21). The index scale changed and does not compare with the earlier table.
+- New rule: Haiku only in low; Sonnet low to classify and check; Sonnet medium for code and analysis; Opus low when Sonnet is stuck; Opus medium for the main session; high or xhigh only for very critical work. Applied to the hook message, template, skills, agents and docs.
+- `agents/reviewer`: now Sonnet at low effort, and reads past struck-through or superseded text to find the current version.
+- `core.quota.effort`: recommended ceilings are now Haiku low, Sonnet medium, Opus xhigh.
+- README (en and pt-BR): the cost-per-task image became a table.
+
 ## [0.4.0] - 2026-12-04
 
 ### Added

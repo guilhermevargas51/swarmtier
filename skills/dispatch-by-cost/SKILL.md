@@ -16,7 +16,7 @@ Scenario X · quota 5h N% / week N% (pace) · -> agent/model + effort · why · 
 ```
 
 Example:
-`Scenario with-quota · quota 5h 22% / week 41% (1.3x the pace) · -> triage/haiku + medium · classify 500 tickets against a fixed taxonomy · script samples 20 results`
+`Scenario with-quota · quota 5h 22% / week 41% (1.3x the pace) · -> triage/sonnet + low · classify 500 tickets against a fixed taxonomy · script samples 20 results`
 
 Also state **your own** effort when you change work blocks (one line: `effort: low - chain of confirmations`, `effort: medium - conversation`, `effort: high - verdict on a high-stakes fact`).
 
@@ -37,15 +37,16 @@ Each job goes to the cheapest tier that gets it right. Index and cost ratios com
 
 | Work | Who - effort |
 |---|---|
-| extract, count, list, summarize a log or file | Haiku - low (swarm if it splits) |
-| classify / check against a ready criterion | Haiku - medium |
-| edge case that a script can check | Haiku - high; if wrong, Haiku - max |
-| analysis / synthesis outside code | Haiku - xhigh (scores like Sonnet medium at about 1/5 of the cost); max only when not in a hurry |
-| code, script, pipeline | Sonnet - medium; high if stuck; max never |
-| subagent that needs high intelligence | Opus - medium (beats Sonnet high/xhigh) |
-| verdict on a high-stakes fact, final decision, talking to the human | Opus (you) - medium session, high only at the decisive moment |
+| mechanical work in batches up to ~60k tokens: extract, count, list, summarize | Haiku - low (swarm if it splits) |
+| classify or check against a ready criterion | Sonnet - low |
+| code, script, tooling, analysis | Sonnet - medium |
+| Sonnet is stuck, or a subagent needs more intelligence | Opus - low |
+| risky claim, decision, talking to the user | Opus, main session in medium |
+| very critical only | Opus - high or xhigh |
 
-Rule of thumb: the same quota stretches roughly an order of magnitude further on small-context Haiku than on Opus.
+Off the map: Haiku above low, Sonnet at high or more, and max on any model.
+
+Rule of thumb, measured on the 5.5 models: the same quota stretches roughly an order of magnitude further on small-context Haiku than on Opus.
 
 ## 4. Total cost, not price
 
@@ -56,7 +57,7 @@ Choose by **total cost = price + rework + your review time**. A cheap model that
 Every token the orchestrator reads is re-read on each turn until compaction, and costs many times what Haiku costs.
 
 1. Tool output over ~30 lines (log, grep, file returned by an agent): a `triage` agent at low effort reads it and returns at most 10 lines. You read the summary, never the raw output.
-2. To verify an agent's delivery against a source: Haiku at medium builds the **check table** (`item - answer - quoted excerpt - source line`, one row each). You give the verdict on the table and open the original only on the row that does not close.
+2. To verify an agent's delivery against a source: Sonnet at low builds the **check table** (`item - answer - quoted excerpt - source line`, one row each). You give the verdict on the table and open the original only on the row that does not close.
 3. Every dispatch spec ends with `Return <= N lines` and, when there is verification, the table ready. The agent that produces delivers the proof with it.
 4. Exception: images the human sends (only you see them) and a verdict on the single line that failed.
 

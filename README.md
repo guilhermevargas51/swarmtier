@@ -24,7 +24,7 @@ In the usage data below, very little of the bill is the model thinking. Measured
 
 - **Tool results are about 69% of all spend** (file reads about 27%, shell output about 26%). Reasoning is about 0.1%, replies about 2.6%.
 - **Idle gaps are the largest single line** on the usage panel. Come back after the cache expires and the whole conversation is rewritten.
-- **Haiku under 100k of context does about 27x the work of Opus per unit of quota** (about 14x Sonnet).
+- **Haiku under 100k of context does about 27x the work of Opus per unit of quota** (about 14x Sonnet). Measured with the 5.5 models.
 
 These are proportions from one account. Your mileage will vary; [measure your own](docs/cost-map.md#5-how-to-measure-your-own).
 
@@ -46,8 +46,8 @@ Optional second step: give your orchestrator the rules. Copy [`templates/CLAUDE.
 ```
 DISPATCH WITHOUT EFFORT. Choose model + effort for THIS task and repeat the call:
   extract / count / list / summarize        -> model haiku,  effort low
-  classify against a ready criterion        -> haiku,        effort medium
-  check an edge case                        -> haiku,        effort high
+  classify / check against a ready criterion -> sonnet,      effort low
+  code / script / edit / analysis           -> sonnet,       effort medium
   ...
 Write the dispatch line first: scenario - quota - agent/model + effort - why - who reviews.
 ```
@@ -84,12 +84,13 @@ python -m dashboard --ledger path/to/ledger.jsonl
 | `hooks/lesson-capture.py` | Collects failed shell commands as lesson candidates and reminds you to record them | Failures that teach nothing |
 | `hooks/user-correction.py` | Spots correction language ("that is wrong", "I told you") and injects a verify-at-the-source protocol | Fixing the symptom and missing the family of errors |
 | `core.quota` | Stores the percentages you copy from `/usage`, with their age | Dispatching on a stale reading |
+| `core.budget` | Prices your local transcripts at API list prices | Cutting where the spend is not |
 | `core.swarm_split` | Slices material into batches under the Haiku ceiling | Haiku batches above 100k, where work per quota drops about 5x |
 | `core.learning`, `core.ledger` | Lesson store and delegation record behind the hooks | Lessons that live only in chat |
 | `agents/triage` (Haiku) | Classify, extract, count against a criterion you provide | Using Sonnet or Opus for volume |
 | `agents/executor` (Sonnet) | Scripts and edits with a check; stops and escalates when the same check fails twice | Expensive retries on hard tasks |
 | `agents/vision-reader` (Sonnet) | Transcribes images literally, marks what it cannot read | Interpretation mixed into transcription |
-| `agents/reviewer` (Haiku) | Checks work it did not write against the open source, with `file:line` | Authors approving their own output |
+| `agents/reviewer` (Sonnet) | Checks work it did not write against the open source, with `file:line` | Authors approving their own output |
 | `skills/dispatch-by-cost` | The dispatch line, the cost map, control points | Choosing a model by habit |
 | `skills/swarm-split` | When and how to fan out to parallel Haiku | Swarms that do not divide or cannot be verified |
 | `skills/improve-skills` | Folds lessons back into the skill step that caused them | Lessons parked in a footer |
@@ -129,18 +130,46 @@ Fields and more examples: [docs/dispatch-line.md](docs/dispatch-line.md). The en
 
 ## The cost map
 
-Public benchmark data (Artificial Analysis, read 2026-10-07), summarized in six lines:
+Public benchmark data (Artificial Analysis, Intelligence Index v5.1, read 2026-12-21). The index scale changed, so these numbers do not compare with the earlier table.
 
-- Haiku xhigh scores about the same as Sonnet medium (41.2 vs 40.8) at one fifth of the price.
-- Sonnet is for code, in medium. High if stuck. Never max.
-- Sonnet high and xhigh lose to Opus medium, so a subagent that needs real intelligence gets Opus medium.
-- Opus medium gives about 96% of Opus high for about 74% of the cost.
-- Haiku at xhigh or max is verbose and slow: run it in the background.
-- Lower hallucination is not more knowledge. Facts that must be exact stay with the orchestrator, checking the source.
+- Haiku only in low, for mechanical work in batches of up to about 60k tokens.
+- Sonnet low to classify and check. It scores above Haiku high or xhigh and costs less.
+- Sonnet medium for code and analysis.
+- Opus low when Sonnet is stuck. It scores above Sonnet high for about the same cost.
+- Opus medium for the main session. High or xhigh only for very critical work.
+- Sonnet at high or more, and max on any model, are off the map.
 
-![cost per task by model and effort](assets/cost-per-effort.png)
+| Model - effort | Index | $ per task | Hallucination | Output tokens per task |
+|---|---:|---:|---:|---:|
+| Haiku 5.5 low | 17.2 | $0.18 | 40% | 40k |
+| Haiku 5.5 medium | 22.1 | $0.46 | 40% | 70k |
+| Haiku 5.5 high | 26.3 | $0.84 | 39% | 109k |
+| Haiku 5.5 xhigh | 31.2 | $1.33 | 39% | 164k |
+| Haiku 5.5 max | 34.1 | $2.28 | 34% | 281k |
+| Sonnet 5.6 low | 45.9 | $0.55 | 42% | 25k |
+| Sonnet 5.6 medium | 49.1 | $0.73 | 43% | 32k |
+| Sonnet 5.6 high | 54.2 | $1.40 | 39% | 57k |
+| Sonnet 5.6 xhigh | 57.4 | $2.80 | 39% | 100k |
+| Sonnet 5.6 max | 59.1 | $7.82 | 35% | 221k |
+| Opus 5.6 low | 58.7 | $1.42 | 36% | 31k |
+| Opus 5.6 medium | 58.9 | $1.58 | 35% | 34k |
+| Opus 5.6 high | 61.2 | $2.12 | 35% | 45k |
+| Opus 5.6 xhigh | 62.0 | $3.35 | 36% | 68k |
+| Opus 5.6 max | 64.8 | $11.37 | 31% | 199k |
 
-Full table with index, cost per task, hallucination and tokens: [docs/cost-map.md](docs/cost-map.md).
+Sources and details: [docs/cost-map.md](docs/cost-map.md).
+
+## Budget meter
+
+```
+python -m core.budget                          # last 7 days
+python -m core.budget --since 2026-12-18 --top 10
+python -m core.budget --reset-weekday fri --reset-hour 2 --weekly-percent 40
+```
+
+It reads the Claude Code transcripts on your machine and prices them at API list prices: spend by model, conversation versus subagents, how much was context re-read, context written and answer, and the most expensive dispatches. With your weekly reset day and the percent shown by `/usage`, it estimates what 1% of your week is worth. Read-only, no network, no credentials. The price table is dated and sits at the top of [`core/budget.py`](core/budget.py).
+
+What we learned from it (one user, 4 days): the main conversation was about 80% of the spend, and 88% of that was context re-read and written. Only about 12% was the answer. The context of your main conversation usually weighs more than the subagents, so `/compact` saves more than lowering the effort.
 
 ## Quota
 

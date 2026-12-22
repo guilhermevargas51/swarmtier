@@ -1,16 +1,78 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="800" height="360" viewBox="0 0 800 360" role="img" aria-label="Work per unit of quota, relative to Opus = 1x">
-<text x="400.0" y="34" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="20" font-weight="700" fill="#8b949e">Work per unit of quota, relative to Opus = 1x</text>
-<text x="236" y="95.6" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#8b949e">Opus</text>
-<rect x="250" y="70" width="15.9" height="40" rx="5" fill="#a78bfa"/>
-<text x="275.9" y="95.6" font-family="Consolas,Courier New,monospace" font-size="16" font-weight="700" fill="#8b949e">1x</text>
-<text x="236" y="150.6" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#8b949e">Sonnet</text>
-<rect x="250" y="125" width="31.9" height="40" rx="5" fill="#f59e0b"/>
-<text x="291.9" y="150.6" font-family="Consolas,Courier New,monospace" font-size="16" font-weight="700" fill="#8b949e">about 2x</text>
-<text x="236" y="205.6" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#8b949e">Haiku, context above 100k</text>
-<rect x="250" y="180" width="87.6" height="40" rx="5" fill="#2dd4bf"/>
-<text x="347.6" y="205.6" font-family="Consolas,Courier New,monospace" font-size="16" font-weight="700" fill="#8b949e">about 5.5x</text>
-<text x="236" y="260.6" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#8b949e">Haiku, context up to 100k</text>
-<rect x="250" y="235" width="430.0" height="40" rx="5" fill="#2dd4bf"/>
-<text x="690.0" y="260.6" font-family="Consolas,Courier New,monospace" font-size="16" font-weight="700" fill="#8b949e">about 27x</text>
-<text x="400.0" y="338" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#8b949e">measured on one account over 30 days — see docs/cost-map.md</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="650" viewBox="0 0 760 650" role="img" aria-labelledby="t d" font-family="Segoe UI,Helvetica,Arial,sans-serif">
+<title id="t">Intelligence index against cost per task, by model and effort</title>
+<desc id="d">Haiku low: index 17.2, $0.18; Haiku medium: index 22.1, $0.46; Haiku high: index 26.3, $0.84; Haiku xhigh: index 31.2, $1.33; Haiku max: index 34.1, $2.28; Sonnet low: index 45.9, $0.55; Sonnet medium: index 49.1, $0.73; Sonnet high: index 54.2, $1.40; Sonnet xhigh: index 57.4, $2.80; Sonnet max: index 59.1, $7.82; Opus low: index 58.7, $1.42; Opus medium: index 58.9, $1.58; Opus high: index 61.2, $2.12; Opus xhigh: index 62.0, $3.35; Opus max: index 64.8, $11.37</desc>
+<text x="22.0" y="28.0" font-size="22" fill="#747d88" text-anchor="start" font-weight="700">Intelligence index against cost per task</text>
+<circle cx="30" cy="56" r="8" fill="#747d88"/>
+<text x="45.0" y="61.0" font-size="16" fill="#747d88" text-anchor="start" font-weight="400">in the map</text>
+<circle cx="152" cy="56" r="6" fill="none" stroke="#747d88" stroke-width="2.5"/>
+<text x="166.0" y="61.0" font-size="16" fill="#747d88" text-anchor="start" font-weight="400">very critical work only</text>
+<circle cx="352" cy="56" r="4.5" fill="#747d88" opacity=".5"/>
+<text x="364.0" y="61.0" font-size="16" fill="#747d88" text-anchor="start" font-weight="400">off the map</text>
+<line x1="62" y1="545.0" x2="735" y2="545.0" stroke="#747d88" stroke-opacity="0.6"/>
+<text x="52.0" y="550.0" font-size="15" fill="#747d88" text-anchor="end" font-weight="400">10</text>
+<line x1="62" y1="472.6" x2="735" y2="472.6" stroke="#747d88" stroke-opacity="0.18"/>
+<text x="52.0" y="477.6" font-size="15" fill="#747d88" text-anchor="end" font-weight="400">20</text>
+<line x1="62" y1="400.2" x2="735" y2="400.2" stroke="#747d88" stroke-opacity="0.18"/>
+<text x="52.0" y="405.2" font-size="15" fill="#747d88" text-anchor="end" font-weight="400">30</text>
+<line x1="62" y1="327.7" x2="735" y2="327.7" stroke="#747d88" stroke-opacity="0.18"/>
+<text x="52.0" y="332.7" font-size="15" fill="#747d88" text-anchor="end" font-weight="400">40</text>
+<line x1="62" y1="255.3" x2="735" y2="255.3" stroke="#747d88" stroke-opacity="0.18"/>
+<text x="52.0" y="260.3" font-size="15" fill="#747d88" text-anchor="end" font-weight="400">50</text>
+<line x1="62" y1="182.9" x2="735" y2="182.9" stroke="#747d88" stroke-opacity="0.18"/>
+<text x="52.0" y="187.9" font-size="15" fill="#747d88" text-anchor="end" font-weight="400">60</text>
+<line x1="62" y1="110.5" x2="735" y2="110.5" stroke="#747d88" stroke-opacity="0.18"/>
+<text x="52.0" y="115.5" font-size="15" fill="#747d88" text-anchor="end" font-weight="400">70</text>
+<line x1="104.7" y1="545" x2="104.7" y2="551" stroke="#747d88" stroke-opacity=".6"/>
+<text x="104.7" y="569.0" font-size="15" fill="#747d88" text-anchor="middle" font-weight="400">$0.20</text>
+<line x1="240.6" y1="545" x2="240.6" y2="551" stroke="#747d88" stroke-opacity=".6"/>
+<text x="240.6" y="569.0" font-size="15" fill="#747d88" text-anchor="middle" font-weight="400">$0.50</text>
+<line x1="343.5" y1="545" x2="343.5" y2="551" stroke="#747d88" stroke-opacity=".6"/>
+<text x="343.5" y="569.0" font-size="15" fill="#747d88" text-anchor="middle" font-weight="400">$1</text>
+<line x1="446.3" y1="545" x2="446.3" y2="551" stroke="#747d88" stroke-opacity=".6"/>
+<text x="446.3" y="569.0" font-size="15" fill="#747d88" text-anchor="middle" font-weight="400">$2</text>
+<line x1="582.2" y1="545" x2="582.2" y2="551" stroke="#747d88" stroke-opacity=".6"/>
+<text x="582.2" y="569.0" font-size="15" fill="#747d88" text-anchor="middle" font-weight="400">$5</text>
+<line x1="685.1" y1="545" x2="685.1" y2="551" stroke="#747d88" stroke-opacity=".6"/>
+<text x="685.1" y="569.0" font-size="15" fill="#747d88" text-anchor="middle" font-weight="400">$10</text>
+<text x="398.5" y="597.0" font-size="16" fill="#747d88" text-anchor="middle" font-weight="400">cost per task in US$ (log scale)</text>
+<text x="398.5" y="632.0" font-size="14" fill="#747d88" text-anchor="middle" font-weight="400">Source: Artificial Analysis, Intelligence Index v5.1, read 2026-12-21</text>
+<polyline points="89.0,492.9 228.3,457.4 317.6,427.0 385.8,391.5 465.7,370.5" fill="none" stroke="#0d9488" stroke-width="2" stroke-opacity=".35"/>
+<polyline points="254.8,285.0 296.8,261.8 393.4,224.9 496.2,201.7 648.6,189.4" fill="none" stroke="#c2690a" stroke-width="2" stroke-opacity=".35"/>
+<polyline points="395.5,192.3 411.3,190.9 454.9,174.2 522.8,168.4 704.1,148.1" fill="none" stroke="#8b5cf6" stroke-width="2" stroke-opacity=".35"/>
+<circle cx="89.0" cy="492.9" r="7" fill="#0d9488"/>
+<text x="105.0" y="510.9" font-size="19" fill="#0d9488" text-anchor="start" font-weight="700">Haiku low</text>
+<text x="105.0" y="530.9" font-size="16" fill="#747d88" text-anchor="start" font-weight="400">extract, count, list · $0.18</text>
+<circle cx="228.3" cy="457.4" r="4.5" fill="#0d9488" opacity=".5"/>
+<text x="228.3" y="444.4" font-size="14" fill="#747d88" text-anchor="middle" font-weight="400">medium</text>
+<circle cx="317.6" cy="427.0" r="4.5" fill="#0d9488" opacity=".5"/>
+<text x="317.6" y="449.0" font-size="14" fill="#747d88" text-anchor="middle" font-weight="400">high</text>
+<circle cx="385.8" cy="391.5" r="4.5" fill="#0d9488" opacity=".5"/>
+<text x="385.8" y="413.5" font-size="14" fill="#747d88" text-anchor="middle" font-weight="400">xhigh</text>
+<circle cx="465.7" cy="370.5" r="4.5" fill="#0d9488" opacity=".5"/>
+<text x="465.7" y="392.5" font-size="14" fill="#747d88" text-anchor="middle" font-weight="400">Haiku max</text>
+<circle cx="254.8" cy="285.0" r="7" fill="#c2690a"/>
+<text x="236.8" y="287.0" font-size="19" fill="#c2690a" text-anchor="end" font-weight="700">Sonnet low</text>
+<text x="236.8" y="307.0" font-size="16" fill="#747d88" text-anchor="end" font-weight="400">classify, check · $0.55</text>
+<circle cx="296.8" cy="261.8" r="7" fill="#c2690a"/>
+<text x="310.8" y="283.8" font-size="19" fill="#c2690a" text-anchor="start" font-weight="700">Sonnet medium</text>
+<text x="310.8" y="303.8" font-size="16" fill="#747d88" text-anchor="start" font-weight="400">code, analysis · $0.73</text>
+<circle cx="393.4" cy="224.9" r="4.5" fill="#c2690a" opacity=".5"/>
+<text x="405.4" y="241.9" font-size="14" fill="#747d88" text-anchor="start" font-weight="400">high</text>
+<circle cx="496.2" cy="201.7" r="4.5" fill="#c2690a" opacity=".5"/>
+<text x="496.2" y="223.7" font-size="14" fill="#747d88" text-anchor="middle" font-weight="400">xhigh</text>
+<circle cx="648.6" cy="189.4" r="4.5" fill="#c2690a" opacity=".5"/>
+<text x="660.6" y="214.4" font-size="14" fill="#747d88" text-anchor="end" font-weight="400">Sonnet max</text>
+<circle cx="395.5" cy="192.3" r="7" fill="#8b5cf6"/>
+<text x="377.5" y="184.3" font-size="19" fill="#8b5cf6" text-anchor="end" font-weight="700">Opus low</text>
+<text x="377.5" y="204.3" font-size="16" fill="#747d88" text-anchor="end" font-weight="400">Sonnet is stuck · $1.42</text>
+<line x1="411.3" y1="181.9" x2="411.3" y2="163.9" stroke="#8b5cf6" stroke-width="1.5"/>
+<circle cx="411.3" cy="190.9" r="7" fill="#8b5cf6"/>
+<text x="433.3" y="136.9" font-size="19" fill="#8b5cf6" text-anchor="end" font-weight="700">Opus medium</text>
+<text x="433.3" y="156.9" font-size="16" fill="#747d88" text-anchor="end" font-weight="400">main session · $1.58</text>
+<circle cx="454.9" cy="174.2" r="6" fill="none" stroke="#8b5cf6" stroke-width="2.5"/>
+<text x="456.9" y="159.2" font-size="14" fill="#747d88" text-anchor="middle" font-weight="400">high</text>
+<circle cx="522.8" cy="168.4" r="6" fill="none" stroke="#8b5cf6" stroke-width="2.5"/>
+<text x="524.8" y="153.4" font-size="14" fill="#747d88" text-anchor="middle" font-weight="400">xhigh</text>
+<circle cx="704.1" cy="148.1" r="4.5" fill="#8b5cf6" opacity=".5"/>
+<text x="716.1" y="133.1" font-size="14" fill="#747d88" text-anchor="end" font-weight="400">Opus max</text>
 </svg>

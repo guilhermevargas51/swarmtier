@@ -2,6 +2,21 @@
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [SemVer](https://semver.org/).
 
+## [0.5.1] - 2026-12-22
+
+Images, diagrams and sample data only. No change to hooks, agents or code.
+
+### Changed
+- `assets/cost-chart.svg`: now shows index against cost per task for the 15 model and effort pairs of the cost map. The older chart (work per unit of quota, measured with the 5.5 models) is gone; its numbers stay in `docs/cost-map.md`, section 3.
+- `assets/demo.gif`: shows the current message of the `require-effort` hook.
+- `assets/dashboard.png`: sample tasks follow the current map.
+- `examples/ledger-sample.jsonl`: the classify task now goes to the reviewer (Sonnet low).
+- `assets/cost-per-effort.png` and `cost-per-effort.pt-BR.png`: numbers and uses of the current map.
+- Diagrams in the README (en and pt-BR) and `docs/architecture.md`: added the reviewer (Sonnet low) and Opus low for when Sonnet is stuck.
+
+### Added
+- `assets/_src/`: scripts that rebuild the chart, the tables, the demo and the dashboard image. The chart and the tables read their numbers from `docs/cost-map.md`.
+
 ## [0.5.0] - 2026-12-21
 
 ### Added

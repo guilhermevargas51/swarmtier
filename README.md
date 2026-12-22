@@ -100,17 +100,23 @@ python -m dashboard --ledger path/to/ledger.jsonl
 ```mermaid
 flowchart LR
     O["Orchestrator<br/>(Opus: plans, decides, closes)"] --> D["Dispatch line<br/>scenario · quota · model + effort · why · reviewer"]
-    D -->|volume, checkable| H["Haiku swarm<br/>(triage)"]
-    D -->|code, scripts| S["Sonnet<br/>(executor)"]
+    D -->|volume, checkable| H["Haiku low, swarm<br/>(triage)"]
+    D -->|code, scripts| S["Sonnet medium<br/>(executor)"]
     D -->|images| V["Vision reader"]
-    H --> L["Ledger"]
-    S --> L
-    V --> L
+    S -.->|when Sonnet is stuck| P["Opus low<br/>(subagent)"]
+    H --> R["Sonnet low<br/>(reviewer)"]
+    S --> R
+    V --> R
+    P --> R
+    R -->|findings| O
+    R --> L["Ledger"]
     L --> E["Lesson engine"]
     E -->|injected into the next prompt| O
 ```
 
-![cost chart](assets/cost-chart.svg)
+![Chart: intelligence index against cost per task for 15 model and effort pairs. In the map: Haiku low (17.2, $0.18), Sonnet low (45.9, $0.55), Sonnet medium (49.1, $0.73), Opus low (58.7, $1.42) and Opus medium (58.9, $1.58).](assets/cost-chart.svg)
+
+Each point is one model at one effort, from public benchmark data. Up is a better score, left is cheaper, and the cost axis is a log scale. The five large points are the ones we use. The same numbers are in [the cost map](#the-cost-map).
 
 The longer version, including governance, is in [docs/architecture.md](docs/architecture.md).
 

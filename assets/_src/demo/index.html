@@ -9,9 +9,10 @@ html,body{width:880px;height:560px;overflow:hidden;background:#0d1117}
 #bar{height:34px;background:#161b22;border-bottom:1px solid #30363d;display:flex;align-items:center;padding:0 14px;gap:8px;
 font-family:'Segoe UI',Arial,sans-serif;font-size:13px;color:#8b949e}
 .dot{width:11px;height:11px;border-radius:50%}
-#term{padding:14px 20px;line-height:19px;font-variant-ligatures:none}
-.l{opacity:0;min-height:19px;white-space:pre-wrap}
+#term{padding:14px 20px;line-height:22px;font-variant-ligatures:none}
+.l{opacity:0;min-height:22px;white-space:pre-wrap}
 .amber{color:#f59e0b}.teal{color:#2dd4bf}.violet{color:#a78bfa}.dim{color:#8b949e}.red{color:#ff7b72}
+#rows{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(5,22px);grid-auto-flow:column}
 .done{opacity:0}
 </style></head><body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="14" data-width="880" data-height="560">
@@ -19,11 +20,13 @@ font-family:'Segoe UI',Arial,sans-serif;font-size:13px;color:#8b949e}
 <div id="term">
 <div class="l" id="p"><span class="violet">&gt; </span><span id="pt"></span></div>
 <div class="l amber" id="b0">DISPATCH WITHOUT EFFORT. Choose model + effort for THIS task and repeat the call:</div>
-<div class="l" id="b1">  extract / count / list / summarize        -&gt; model haiku,  effort low</div>
-<div class="l" id="b2">  classify against a ready criterion        -&gt; haiku,        effort medium</div>
-<div class="l" id="b3">  check an edge case                        -&gt; haiku,        effort high</div>
-<div class="l" id="b4">  ...</div>
-<div class="l amber" id="b5">Write the dispatch line first: scenario - quota - agent/model + effort - why - who reviews.</div>
+<div class="l" id="b1">  extract / count / list / summarize        -&gt; model <span class="teal">haiku,  effort low</span></div>
+<div class="l" id="b2">  classify / check against a ready criterion -&gt; <span class="amber">sonnet,      effort low</span></div>
+<div class="l" id="b3">  code / script / edit / analysis           -&gt; <span class="amber">sonnet,       effort medium</span></div>
+<div class="l" id="b4">  sonnet is stuck                           -&gt; <span class="violet">opus,         effort low</span></div>
+<div class="l" id="b5">  very critical only                        -&gt; <span class="violet">opus,         effort high or xhigh</span></div>
+<div class="l dim" id="b6">Off the map: haiku above low, sonnet at high or more, max on any model.</div>
+<div class="l amber" id="b7">Write the dispatch line first: scenario - quota - agent/model + effort - why - who reviews.</div>
 <div class="l" id="gap1">&nbsp;</div>
 <div class="l" id="d0"><span class="violet">&gt; </span><span id="dt"></span></div>
 <div class="l" id="gap2">&nbsp;</div>
@@ -42,11 +45,11 @@ function type(sel, text, t, dur){
 }
 // (a) call without effort
 show("#p",0.3);
-type("#pt",'Agent(triage, "classify batch 1..10")',0.3,1.4);
-["#b0","#b1","#b2","#b3","#b4","#b5"].forEach((s,i)=>show(s,2.2+i*0.35));
+type("#pt",'Agent(triage, "extract the fields from batches 1..10")',0.3,1.4);
+["#b0","#b1","#b2","#b3","#b4","#b5","#b6","#b7"].forEach((s,i)=>show(s,2.1+i*0.25));
 // (b) dispatch line
 show("#gap1",4.5); show("#d0",4.6);
-type("#dt","Scenario A · 5h 32% / week 58% (1.4x pace) · -> triage/Haiku + low · 10 batches, checkable · reviewed by script",4.6,2.6);
+type("#dt","Scenario A · 5h 32% / week 58% (1.4x pace) · -> triage/Haiku + low · checkable volume · script checks",4.6,2.6);
 // (c) parallel rows
 show("#gap2",7.4);
 const rows=document.getElementById("rows");

@@ -78,7 +78,22 @@ A simple project can run with a single agent. When needed, distribute the roles 
 
 Avoid splitting curation from orchestration when the deliverable is simple. Avoid merging specialist and validator when a failure could cause damage, cost, external publication, a financial decision, a legal claim, or an irreversible change.
 
-In swarmtier the mapping is: the **orchestrator** is the main session (Opus); **specialists** are the `triage` (Haiku, low), `executor` (Sonnet, medium) and `vision-reader` agents; the **validator** is the orchestrator reopening the source for anything high-risk, never the agent that produced it; the **human approver** is you.
+In swarmtier the mapping is: the **orchestrator** is the main session (Opus); **specialists** are the `triage` (Haiku, low), `executor` (Sonnet, medium) and `vision-reader` agents, plus an Opus subagent at low when Sonnet is stuck; the **validator** is the `reviewer` agent (Sonnet, low), with the orchestrator reopening the source for anything high-risk, never the agent that produced it; the **human approver** is you.
+
+```mermaid
+flowchart LR
+    O["Orchestrator<br/>(Opus medium, main session)"] --> H["triage<br/>(Haiku low)"]
+    O --> S["executor<br/>(Sonnet medium)"]
+    O --> V["vision-reader<br/>(Sonnet)"]
+    S -.->|when Sonnet is stuck| P["Opus low<br/>(subagent)"]
+    H --> R["reviewer<br/>(Sonnet low)"]
+    S --> R
+    V --> R
+    P --> R
+    R -->|findings| O
+    R --> L["Ledger"]
+    O -->|publication, exceptions| U["You<br/>(human approver)"]
+```
 
 ### 2.2. Risk-based flow, not mandatory waterfall
 

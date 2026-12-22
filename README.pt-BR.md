@@ -102,17 +102,23 @@ python -m dashboard --ledger caminho/para/ledger.jsonl
 ```mermaid
 flowchart LR
     O["Orquestrador<br/>(Opus: planeja, decide, fecha)"] --> D["Linha de despacho<br/>cenário · cota · modelo + effort · porquê · revisor"]
-    D -->|volume, conferível| H["Enxame Haiku<br/>(triage)"]
-    D -->|código, scripts| S["Sonnet<br/>(executor)"]
+    D -->|volume, conferível| H["Haiku low, enxame<br/>(triage)"]
+    D -->|código, scripts| S["Sonnet medium<br/>(executor)"]
     D -->|imagens| V["Vision reader"]
-    H --> L["Ledger"]
-    S --> L
-    V --> L
+    S -.->|quando o Sonnet trava| P["Opus low<br/>(subagente)"]
+    H --> R["Sonnet low<br/>(reviewer)"]
+    S --> R
+    V --> R
+    P --> R
+    R -->|achados| O
+    R --> L["Ledger"]
     L --> E["Motor de lições"]
     E -->|injetada no próximo prompt| O
 ```
 
-![cost chart](assets/cost-chart.svg)
+![Gráfico: índice de inteligência por custo por tarefa em 15 pares de modelo e effort. No mapa: Haiku low (17,2, US$ 0,18), Sonnet low (45,9, US$ 0,55), Sonnet medium (49,1, US$ 0,73), Opus low (58,7, US$ 1,42) e Opus medium (58,9, US$ 1,58).](assets/cost-chart.svg)
+
+Cada ponto é um modelo em um effort, com dados públicos de benchmark (gráfico em inglês). Mais alto é nota melhor, mais à esquerda é mais barato, e o eixo de custo está em escala logarítmica. Os cinco pontos grandes são os que usamos. Os mesmos números estão na tabela do mapa de custo, mais abaixo.
 
 A versão longa, com a parte de governança, está em [docs/architecture.md](docs/architecture.md) (em inglês).
 

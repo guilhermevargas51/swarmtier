@@ -6,9 +6,9 @@
 {"ts": "2026-10-16T09:05:01", "task_id": "t-102", "event": "assigned", "role": "triage", "model": "haiku", "effort": "low"}
 {"ts": "2026-10-16T09:05:02", "task_id": "t-102", "event": "started", "role": "triage", "model": "haiku", "effort": "low"}
 {"ts": "2026-10-16T09:12:30", "task_id": "t-102", "event": "completed", "role": "triage", "model": "haiku", "note": "3 root causes, 9 duplicates"}
-{"ts": "2026-10-16T10:15:00", "task_id": "t-103", "event": "created", "role": "triage", "model": "haiku", "note": "Classify 40 open issues by area", "effort": "medium"}
-{"ts": "2026-10-16T10:15:01", "task_id": "t-103", "event": "assigned", "role": "triage", "model": "haiku", "effort": "medium"}
-{"ts": "2026-10-16T10:15:02", "task_id": "t-103", "event": "started", "role": "triage", "model": "haiku", "effort": "medium"}
+{"ts": "2026-10-16T10:15:00", "task_id": "t-103", "event": "created", "role": "reviewer", "model": "sonnet", "note": "Classify 40 open issues by area", "effort": "low"}
+{"ts": "2026-10-16T10:15:01", "task_id": "t-103", "event": "assigned", "role": "reviewer", "model": "sonnet", "effort": "low"}
+{"ts": "2026-10-16T10:15:02", "task_id": "t-103", "event": "started", "role": "reviewer", "model": "sonnet", "effort": "low"}
 {"ts": "2026-10-16T10:30:00", "task_id": "t-104", "event": "created", "role": "executor", "model": "sonnet", "note": "Migrate the config loader to TOML", "effort": "medium"}
 {"ts": "2026-10-16T10:30:01", "task_id": "t-104", "event": "assigned", "role": "executor", "model": "sonnet", "effort": "medium"}
 {"ts": "2026-10-16T10:30:02", "task_id": "t-104", "event": "started", "role": "executor", "model": "sonnet", "effort": "medium"}
